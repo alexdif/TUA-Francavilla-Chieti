@@ -26,7 +26,6 @@ h1{font-size:22px;margin:4px 0 2px}
 .opts .seg button{padding:8px 12px;font-size:13px}
 .list{display:flex;flex-direction:column;gap:8px}
 .t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.t.past{opacity:.45}
 .t.next{border:2px solid var(--acc)}
 .main{display:flex;align-items:center;gap:10px}
 .time{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
@@ -83,14 +82,13 @@ function render(){
   if(today)rows.some(function(r,i){if(mins(r[0])>=nm){ni=i;return true}});
   var h=rows.map(function(r,i){
     var d=mins(r[2])-mins(r[0]);
-    var cls="t"+(today&&i<ni||today&&ni===-1?" past":"")+(i===ni?" next":"");
+    var cls="t"+(i===ni?" next":"");
     var tags=(i===ni?'<span class="tag n">Prossima</span>':"")+(r[1]?'<span class="tag v">Ospedale '+r[1]+'</span>':"")+'<span class="tag">'+LAB[r[3]]+'</span>';
     return '<div class="'+cls+'" id="'+(i===ni?"nx":"")+'"><div class="main"><div><span class="lab">Partenza</span><span class="time">'+r[0]+'</span></div><div class="arrow">'+d+' min<i></i></div><div class="arr"><span class="lab">Arrivo</span><span class="time">'+r[2]+'</span></div></div><div class="tags">'+tags+'</div></div>';
   }).join("");
   document.getElementById("list").innerHTML=h||'<div class="empty">Nessuna corsa per questa selezione.</div>';
 }
 render();
-var nx=document.getElementById("nx");if(nx)try{nx.scrollIntoView({block:"center"})}catch(e){}
 </script>
 </body>
 </html>
